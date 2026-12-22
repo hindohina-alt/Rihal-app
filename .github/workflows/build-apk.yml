@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip RIHAL project
-        run: unzip -oq RIHAL-Flutter-App.zip -d app_src
+        run: |
+          unzip -oq RIHAL-Flutter-App.zip -d app_src
+          sed -i 's/CardThemeData/CardTheme/g' app_src/lib/theme/rihal_theme.dart
 
       - uses: actions/setup-java@v4
         with:
